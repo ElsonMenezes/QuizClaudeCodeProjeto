@@ -1,10 +1,12 @@
 import { Link, Navigate } from 'react-router';
 
 import { CategoryBreakdown } from '../components/CategoryBreakdown';
+import { ShareButton } from '../components/ShareButton';
 import { buttonPrimary, buttonSecondary } from '../components/ui';
 import { texts } from '../content/texts';
 import { isUnlocked, nextLevel } from '../features/quiz/progression';
 import { categoryBreakdown, resultBand } from '../features/quiz/scoring';
+import { siteUrl } from '../lib/share';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useAppState } from '../state/appState';
 
@@ -68,7 +70,13 @@ export function ResultPage() {
             {texts.result.nextLevel}
           </Link>
         )}
-        {/* Compartilhar entra na Fase 6 (RF-10). */}
+        <ShareButton
+          text={texts.result.share.message(
+            result.scorePct,
+            texts.levels[result.level].name,
+            siteUrl(),
+          )}
+        />
         <Link to="/" className={buttonSecondary}>
           {texts.result.home}
         </Link>

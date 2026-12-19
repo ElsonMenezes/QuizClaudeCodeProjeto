@@ -110,6 +110,14 @@ export const texts = {
     playAgain: 'Jogar novamente',
     nextLevel: 'Próximo nível',
     home: 'Início',
+    share: {
+      button: 'Compartilhar',
+      // RF-10: sem nenhum dado pessoal.
+      message: (pct: number, level: string, url: string) =>
+        `Fiz ${pct}% no nível ${level} do Quiz Claude Code! Teste seus conhecimentos: ${url}`,
+      copied: 'Copiado!',
+      failed: 'Não foi possível copiar. Tente de novo.',
+    },
   },
 
   notFound: {

@@ -62,7 +62,10 @@ describe('Partida completa (CA-01, CA-04)', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Aprovado!' })).toBeInTheDocument();
     expect(screen.getByText('70%')).toBeInTheDocument();
     expect(screen.getByText('7 de 10 acertos')).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Você liberou o nível Intermediário!');
+    expect(screen.getByText('Você liberou o nível Intermediário!')).toHaveAttribute(
+      'role',
+      'status',
+    );
 
     // Desempenho por categoria soma o total da partida.
     const breakdown = screen.getByRole('region', { name: 'Desempenho por categoria' });
@@ -88,7 +91,7 @@ describe('Partida completa (CA-01, CA-04)', () => {
       await screen.findByRole('heading', { level: 1, name: 'Quase lá — revise e tente de novo' }),
     ).toBeInTheDocument();
     expect(screen.getByText('60%')).toBeInTheDocument();
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Você liberou/)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Próximo nível' })).not.toBeInTheDocument();
   });
 
@@ -99,7 +102,7 @@ describe('Partida completa (CA-01, CA-04)', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Excelente!' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('concluiu a trilha completa');
+    expect(screen.getByText(/concluiu a trilha completa/)).toHaveAttribute('role', 'status');
     expect(screen.queryByRole('link', { name: 'Próximo nível' })).not.toBeInTheDocument();
   });
 
@@ -109,5 +112,34 @@ describe('Partida completa (CA-01, CA-04)', () => {
     await user.click(await screen.findByRole('link', { name: 'Jogar novamente' }));
     expect(await screen.findByText('Pergunta 1 de 10')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'Nível Iniciante' })).toBeInTheDocument();
+  });
+});
+
+describe('Compartilhar (RF-10, CA-08)', () => {
+  const expectedText = (pct: number) =>
+    `Fiz ${pct}% no nível Iniciante do Quiz Claude Code! Teste seus conhecimentos: ${window.location.origin}`;
+
+  it('sem Web Share, copia o texto e mostra "Copiado!"', async () => {
+    const { user } = renderApp('/quiz/iniciante');
+    await playGame(user, 8);
+
+    await user.click(await screen.findByRole('button', { name: 'Compartilhar' }));
+    expect(await screen.findByText('Copiado!')).toHaveAttribute('role', 'status');
+    // userEvent.setup() instala uma área de transferência falsa no navigator.
+    expect(await navigator.clipboard.readText()).toBe(expectedText(80));
+  });
+
+  it('com Web Share, abre a folha nativa e não copia', async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'share', { value: share, configurable: true });
+    try {
+      const { user } = renderApp('/quiz/iniciante');
+      await playGame(user, 10);
+      await user.click(await screen.findByRole('button', { name: 'Compartilhar' }));
+      expect(share).toHaveBeenCalledWith({ text: expectedText(100) });
+      expect(screen.queryByText('Copiado!')).not.toBeInTheDocument();
+    } finally {
+      delete (navigator as { share?: unknown }).share;
+    }
   });
 });
