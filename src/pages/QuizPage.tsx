@@ -22,6 +22,7 @@ import { buildResult } from '../features/quiz/scoring';
 import { TIMER_DURATION_MS, type Level } from '../features/quiz/types';
 import { useTimer } from '../features/quiz/useTimer';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { save as saveAttempt } from '../lib/attemptsRepo';
 import { getActiveByLevel } from '../lib/questionsRepo';
 import { LevelSchema } from '../lib/schemas';
 import { useAppState } from '../state/appState';
@@ -120,17 +121,17 @@ function QuizGame({ level }: { level: Level }) {
   useEffect(() => {
     if (state.status !== 'finished' || finishedRef.current) return;
     finishedRef.current = true;
-    completeGame(
-      buildResult({
-        clientAttemptId: crypto.randomUUID(),
-        level,
-        timerMode,
-        answers: state.answers,
-        durationMs: Date.now() - startedAtRef.current,
-        playedAt: new Date().toISOString(),
-      }),
-    );
-    // A gravação no Supabase (attemptsRepo.save) entra na Fase 5, sem bloquear a navegação.
+    const result = buildResult({
+      clientAttemptId: crypto.randomUUID(),
+      level,
+      timerMode,
+      answers: state.answers,
+      durationMs: Date.now() - startedAtRef.current,
+      playedAt: new Date().toISOString(),
+    });
+    completeGame(result);
+    // Grava no Supabase em segundo plano; a tela de resultado não espera (PRD §9.3).
+    void saveAttempt(result);
     navigate('/resultado', { replace: true });
   }, [state, level, timerMode, completeGame, navigate]);
 
