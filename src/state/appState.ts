@@ -1,12 +1,14 @@
 // Estado global do app: progresso, configurações e a última partida concluída.
-// Fase 3: em memória. A Fase 4 persiste progresso e configurações no localStorage.
+// Progresso e configurações persistem no localStorage (src/lib/storage.ts).
 import { createContext, useContext } from 'react';
 
 import type { Progress } from '../features/quiz/progression';
 import type { Level, QuizResult, TimerMode } from '../features/quiz/types';
+import type { Theme } from '../lib/schemas';
 
 export interface Settings {
   timerMode: TimerMode;
+  theme: Theme;
 }
 
 export interface LastGame {
@@ -20,9 +22,13 @@ export interface AppStateValue {
   settings: Settings;
   /** Partida recém-concluída, exibida em /resultado (RF-12). */
   lastGame: LastGame | null;
-  /** Aplica a partida ao progresso (RF-06) e a guarda como `lastGame`. */
+  /** Aplica a partida ao progresso (RF-06), grava e a guarda como `lastGame`. */
   completeGame: (result: QuizResult) => LastGame;
   clearLastGame: () => void;
+  setTimerMode: (mode: TimerMode) => void;
+  setTheme: (theme: Theme) => void;
+  /** Volta o progresso ao padrão (RF-07). Configurações e fila offline são mantidas. */
+  resetProgress: () => void;
 }
 
 export const AppStateContext = createContext<AppStateValue | null>(null);

@@ -1,5 +1,6 @@
 // TODOS os textos da interface (pt-BR). Nenhum texto de UI fora deste arquivo (RNF-08).
-import type { Category, Level } from '../features/quiz/types';
+import type { Category, Level, TimerMode } from '../features/quiz/types';
+import type { Theme } from '../lib/schemas';
 import type { ResultBand } from '../features/quiz/scoring';
 
 export const REPO_URL = 'https://github.com/ElsonMenezes/QuizClaudeCodeProjeto';
@@ -116,6 +117,39 @@ export const texts = {
     title: 'Página não encontrada',
     message: 'O endereço acessado não existe.',
     backHome: 'Voltar ao início',
+  },
+
+  settings: {
+    open: 'Configurações',
+    title: 'Configurações',
+    close: 'Fechar configurações',
+    timer: {
+      legend: 'Cronômetro',
+      modes: {
+        normal: { label: 'Normal', description: '20 segundos por pergunta' },
+        estendido: { label: 'Estendido', description: '40 segundos por pergunta' },
+        desligado: { label: 'Desligado', description: 'Sem limite de tempo' },
+      } satisfies Record<TimerMode, { label: string; description: string }>,
+      note: 'Todos os modos valem igualmente para nota e desbloqueio. A mudança vale a partir da próxima partida.',
+    },
+    theme: {
+      legend: 'Tema',
+      options: { system: 'Seguir o sistema', light: 'Claro', dark: 'Escuro' } satisfies Record<
+        Theme,
+        string
+      >,
+    },
+    reset: {
+      heading: 'Progresso',
+      description: 'Apaga as melhores notas e volta a bloquear os níveis Intermediário e Avançado.',
+      button: 'Zerar progresso',
+      confirmTitle: 'Zerar o progresso?',
+      confirmMessage:
+        'Suas melhores notas e os níveis liberados serão apagados. Essa ação não pode ser desfeita.',
+      confirm: 'Zerar',
+      cancel: 'Cancelar',
+      done: 'Progresso zerado.',
+    },
   },
 
   footer: {

@@ -16,4 +16,6 @@ if (typeof HTMLDialogElement !== 'undefined' && !HTMLDialogElement.prototype.sho
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  document.documentElement.className = '';
+  document.documentElement.removeAttribute('style');
 });

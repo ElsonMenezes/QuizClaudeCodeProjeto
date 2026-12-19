@@ -2,7 +2,14 @@
 // Importações com extensão `.ts` porque este arquivo também roda em scripts Node (tsx).
 import { z } from 'zod';
 
-import { CATEGORIES, LEVEL_ID_PREFIX, LEVELS } from '../features/quiz/types.ts';
+import {
+  CATEGORIES,
+  LEVEL_ID_PREFIX,
+  LEVELS,
+  TIMER_MODES,
+  type AnswerRecord,
+  type QuizResult,
+} from '../features/quiz/types.ts';
 
 export const LevelSchema = z.enum(LEVELS, {
   error: `nível inválido; use um de: ${LEVELS.join(', ')}`,
@@ -45,3 +52,63 @@ export const QuestionContentSchema = z
 export type QuestionContent = z.infer<typeof QuestionContentSchema>;
 
 export const QuestionFileSchema = z.array(z.unknown());
+
+// ---------------------------------------------------------------------------
+// Partidas (fila offline no localStorage e payload do Supabase — PRD §8.2–8.4)
+
+export const TimerModeSchema = z.enum(TIMER_MODES);
+export const ThemeSchema = z.enum(['system', 'light', 'dark']);
+export type Theme = z.infer<typeof ThemeSchema>;
+
+export const AnswerRecordSchema = z.object({
+  questionId: z.string().regex(QUESTION_ID_PATTERN),
+  category: CategorySchema,
+  given: z.boolean().nullable(),
+  correct: z.boolean(),
+  timedOut: z.boolean(),
+  timeMs: z.int().min(0),
+}) satisfies z.ZodType<AnswerRecord>;
+
+export const QuizResultSchema = z
+  .object({
+    clientAttemptId: z.uuid(),
+    level: LevelSchema,
+    total: z.int().min(1).max(50),
+    correct: z.int().min(0),
+    scorePct: z.int().min(0).max(100),
+    passed: z.boolean(),
+    timerMode: TimerModeSchema,
+    durationMs: z.int().min(0),
+    answers: z.array(AnswerRecordSchema),
+    playedAt: z.iso.datetime(),
+  })
+  .refine((r) => r.correct <= r.total, { message: 'correct deve ser ≤ total', path: ['correct'] })
+  .refine((r) => r.answers.length === r.total, {
+    message: 'answers deve ter `total` itens',
+    path: ['answers'],
+  }) satisfies z.ZodType<QuizResult>;
+
+// ---------------------------------------------------------------------------
+// localStorage (chave única `ccquiz:v1` — PRD §8.4)
+
+export const MAX_PENDING_ATTEMPTS = 50;
+
+const LevelProgressSchema = z.object({
+  unlocked: z.boolean(),
+  bestScorePct: z.int().min(0).max(100).nullable(),
+  plays: z.int().min(0),
+});
+
+export const StoredStateSchema = z.object({
+  version: z.literal(1),
+  progress: z.object({
+    iniciante: LevelProgressSchema,
+    intermediario: LevelProgressSchema,
+    avancado: LevelProgressSchema,
+  }),
+  settings: z.object({ timerMode: TimerModeSchema, theme: ThemeSchema }),
+  // Fila limitada: guarda só as mais recentes.
+  pendingAttempts: z.array(QuizResultSchema).transform((list) => list.slice(-MAX_PENDING_ATTEMPTS)),
+});
+
+export type StoredState = z.infer<typeof StoredStateSchema>;

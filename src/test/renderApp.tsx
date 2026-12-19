@@ -12,13 +12,21 @@ import { AppStateProvider } from '../state/AppStateProvider';
 interface Options {
   progress?: Progress;
   timerMode?: TimerMode;
+  /** Usa só o que está no localStorage, como num recarregamento real da página. */
+  fromStorage?: boolean;
 }
 
-export function renderApp(path = '/', { progress, timerMode = 'desligado' }: Options = {}) {
+export function renderApp(
+  path = '/',
+  { progress, timerMode = 'desligado', fromStorage = false }: Options = {},
+) {
   const user = userEvent.setup();
   const utils = render(
     <MemoryRouter initialEntries={[path]}>
-      <AppStateProvider initialProgress={progress} initialSettings={{ timerMode }}>
+      <AppStateProvider
+        initialProgress={fromStorage ? undefined : progress}
+        initialSettings={fromStorage ? undefined : { timerMode }}
+      >
         <App />
       </AppStateProvider>
     </MemoryRouter>,

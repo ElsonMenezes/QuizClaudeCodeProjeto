@@ -9,6 +9,24 @@
       content="Quiz gratuito de verdadeiro ou falso sobre o Claude Code, em três níveis: do básico aos hooks, subagents, MCP e skills."
     />
     <title>Quiz Claude Code — Verdadeiro ou Falso</title>
+    <script>
+      // Aplica o tema antes da primeira pintura (evita piscar o tema claro). Ver useApplyTheme.ts.
+      (function () {
+        var theme = 'system';
+        try {
+          var s = JSON.parse(localStorage.getItem('ccquiz:v1') || 'null');
+          var t = s && s.settings && s.settings.theme;
+          if (t === 'light' || t === 'dark') theme = t;
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme === 'system' &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

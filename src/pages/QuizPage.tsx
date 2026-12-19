@@ -99,6 +99,8 @@ function QuizGame({ level }: { level: Level }) {
   // para não avançar duas vezes.
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
     if (confirmExit || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+    // Com um diálogo aberto (ex.: Configurações), as teclas pertencem a ele.
+    if (document.querySelector('dialog[open]')) return;
     const key = e.key.toLowerCase();
     if (state.status === 'answering' && (key === 'v' || key === 'f')) {
       e.preventDefault();
