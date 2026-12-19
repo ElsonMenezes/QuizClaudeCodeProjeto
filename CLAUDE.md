@@ -6,7 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `prd.md` is the approved spec for **Quiz Claude Code**: a free, Portuguese (pt-BR) true/false quiz web app about Claude Code, with 3 levels (`iniciante`, `intermediario`, `avancado`). It is the source of truth. Where it says "DEVE" the rule is mandatory; "PODE" is optional. Build in the phase order of PRD §14 (0 Setup → 7 Deploy); each phase must end with lint, typecheck and tests passing. Update this file as the real code lands.
 
-**Done:** Phase 0 (Setup). `src/App.tsx` is still a placeholder page. **Next:** Phase 1 (Content).
+**Done:** Phase 0 (Setup), Phase 1 (Content), Phase 2 (quiz engine). `src/App.tsx` is still a placeholder page. **Next:** Phase 3 (screens, local fallback only).
+
+Quiz engine notes: `quizReducer` is pure and also has an `empty` state (level with no questions); out-of-order events return the same state (this enforces RN-10). It does not build the `QuizResult`: when the state turns `finished`, the page calls `buildResult` (scoring.ts) with a `crypto.randomUUID()` id and the timestamp, then `applyResult` (progression.ts), which returns `newlyUnlocked` and `completedTrack` for the result screen. `useTimer({ durationMs, running, resetKey, onExpire })` measures time even when `durationMs` is `null` (`desligado`); use `getElapsedMs()` in handlers for `timeMs`, pass `running: false` during feedback, and use the question id as `resetKey`. Durations are in `TIMER_DURATION_MS` (types.ts). Snapshot the timer mode at game start (RF-07). Test factories live in `src/features/quiz/testUtils.ts` (excluded from coverage).
+
+Content layer: domain types and the `LEVELS`/`CATEGORIES`/`TIMER_MODES` constants live in `src/features/quiz/types.ts`; `src/lib/schemas.ts` has `QuestionContentSchema` (JSON format, includes `active`, default `true`); the set-level rules (duplicate ids, ≥ 10 active, 35–65% true) are the pure function `validateContent` in `src/lib/contentValidation.ts`, shared by `scripts/validate-content.ts` and tests. Files imported by Node scripts (`types.ts`, `schemas.ts`, `contentValidation.ts`) must use explicit `.ts` import extensions, because `tsconfig.node.json` uses `nodenext`. To retire a question, set `"active": false` in the JSON rather than deleting it, so its id is never reused.
 
 ## Stack
 

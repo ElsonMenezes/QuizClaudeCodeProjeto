@@ -1,0 +1,92 @@
+[
+  {
+    "id": "int-001",
+    "level": "intermediario",
+    "category": "configuracao",
+    "statement": "O comando /init analisa o projeto e gera um arquivo CLAUDE.md inicial.",
+    "answer": true,
+    "explanation": "O /init examina a base de código e cria um CLAUDE.md com informações como comandos de build, teste e estrutura. Depois você pode refinar o arquivo à mão.",
+    "sourceUrl": "https://code.claude.com/docs/en/memory"
+  },
+  {
+    "id": "int-002",
+    "level": "intermediario",
+    "category": "configuracao",
+    "statement": "O arquivo .claude/settings.local.json é feito para ser versionado no Git e compartilhado com todo o time.",
+    "answer": false,
+    "explanation": "O settings.local.json guarda preferências pessoais do projeto e não deve ser versionado. Para configurações compartilhadas com o time usa-se o .claude/settings.json.",
+    "sourceUrl": "https://code.claude.com/docs/en/settings"
+  },
+  {
+    "id": "int-003",
+    "level": "intermediario",
+    "category": "boas-praticas",
+    "statement": "O modo de planejamento (plan mode) faz o Claude analisar e propor um plano sem editar arquivos, e pode ser ativado com Shift+Tab.",
+    "answer": true,
+    "explanation": "No plan mode o Claude só lê e analisa, sem alterar nada, até você aprovar o plano. Shift+Tab alterna entre os modos de permissão, incluindo o de planejamento.",
+    "sourceUrl": "https://code.claude.com/docs/en/common-workflows"
+  },
+  {
+    "id": "int-004",
+    "level": "intermediario",
+    "category": "fundamentos",
+    "statement": "O comando /compact apaga todo o histórico da conversa sem guardar nenhum resumo.",
+    "answer": false,
+    "explanation": "O /compact resume a conversa para liberar espaço no contexto, mantendo o essencial (você pode até dizer o que preservar). Quem descarta o histórico é o /clear.",
+    "sourceUrl": "https://code.claude.com/docs/en/slash-commands"
+  },
+  {
+    "id": "int-005",
+    "level": "intermediario",
+    "category": "configuracao",
+    "statement": "Regras de permissão como \"Bash(npm run test:*)\" nas configurações permitem liberar comandos específicos sem aprovar cada execução.",
+    "answer": true,
+    "explanation": "As listas allow/deny do settings.json aceitam regras por ferramenta e padrão de comando. Assim você libera o que é seguro e repetitivo e mantém a aprovação para o resto.",
+    "sourceUrl": "https://code.claude.com/docs/en/iam"
+  },
+  {
+    "id": "int-006",
+    "level": "intermediario",
+    "category": "fundamentos",
+    "statement": "Digitar @ seguido do caminho de um arquivo permite referenciá-lo diretamente no prompt.",
+    "answer": true,
+    "explanation": "A menção com @ inclui o arquivo (ou pasta) no contexto da mensagem, evitando que o Claude precise procurá-lo e deixando o pedido mais preciso.",
+    "sourceUrl": "https://code.claude.com/docs/en/common-workflows"
+  },
+  {
+    "id": "int-007",
+    "level": "intermediario",
+    "category": "boas-praticas",
+    "statement": "Para tarefas grandes, a recomendação é pedir tudo em um único prompt longo e evitar dividir o trabalho em etapas.",
+    "answer": false,
+    "explanation": "Para tarefas grandes, funciona melhor explorar primeiro, planejar e só então implementar, em etapas verificáveis. Isso reduz retrabalho e mantém o contexto focado.",
+    "sourceUrl": "https://www.anthropic.com/engineering/claude-code-best-practices"
+  },
+  {
+    "id": "int-008",
+    "level": "intermediario",
+    "category": "configuracao",
+    "statement": "Um CLAUDE.md em ~/.claude/CLAUDE.md vale como memória pessoal para todos os seus projetos.",
+    "answer": true,
+    "explanation": "A memória do usuário fica em ~/.claude/CLAUDE.md e é carregada em todos os projetos, sendo ideal para preferências pessoais. O CLAUDE.md do repositório guarda o que é do projeto.",
+    "sourceUrl": "https://code.claude.com/docs/en/memory"
+  },
+  {
+    "id": "int-009",
+    "level": "intermediario",
+    "category": "boas-praticas",
+    "statement": "Pedir para o Claude escrever testes e iterar até que passem é uma forma eficaz de dar a ele um alvo verificável.",
+    "answer": true,
+    "explanation": "Com um critério objetivo, como testes passando, o Claude consegue checar o próprio trabalho e corrigir o rumo sozinho, o que costuma gerar resultados melhores.",
+    "sourceUrl": "https://www.anthropic.com/engineering/claude-code-best-practices"
+  },
+  {
+    "id": "int-010",
+    "level": "intermediario",
+    "category": "configuracao",
+    "statement": "Comandos de barra personalizados só podem ser criados pela Anthropic; usuários não conseguem criar os seus.",
+    "answer": false,
+    "explanation": "Você pode criar comandos próprios com arquivos Markdown no projeto ou na sua pasta de usuário, transformando prompts recorrentes em atalhos reutilizáveis pelo time.",
+    "sourceUrl": "https://code.claude.com/docs/en/slash-commands"
+  }
+]

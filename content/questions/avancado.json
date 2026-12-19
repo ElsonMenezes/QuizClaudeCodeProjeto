@@ -1,0 +1,92 @@
+[
+  {
+    "id": "adv-001",
+    "level": "avancado",
+    "category": "hooks",
+    "statement": "Hooks são comandos executados automaticamente pelo Claude Code em eventos do ciclo de vida, como antes ou depois do uso de uma ferramenta.",
+    "answer": true,
+    "explanation": "Hooks são configurados nas settings e disparam em eventos como PreToolUse, PostToolUse, UserPromptSubmit e Stop. Como quem os executa é o Claude Code, o comportamento é determinístico.",
+    "sourceUrl": "https://code.claude.com/docs/en/hooks"
+  },
+  {
+    "id": "adv-002",
+    "level": "avancado",
+    "category": "hooks",
+    "statement": "Em um hook PreToolUse, sair com código 2 bloqueia a chamada da ferramenta e envia o stderr de volta ao Claude.",
+    "answer": true,
+    "explanation": "O código de saída 2 é o sinal de bloqueio: a ferramenta não é executada e o texto de stderr chega ao Claude como feedback. O código 0 deixa seguir; outros códigos são erros que não bloqueiam.",
+    "sourceUrl": "https://code.claude.com/docs/en/hooks"
+  },
+  {
+    "id": "adv-003",
+    "level": "avancado",
+    "category": "hooks",
+    "statement": "Hooks são instruções em linguagem natural que o modelo pode decidir ignorar.",
+    "answer": false,
+    "explanation": "Hooks são executados pelo próprio Claude Code, não interpretados pelo modelo. Por isso garantem que algo sempre aconteça, ao contrário de uma instrução no CLAUDE.md, que é uma orientação.",
+    "sourceUrl": "https://code.claude.com/docs/en/hooks-guide"
+  },
+  {
+    "id": "adv-004",
+    "level": "avancado",
+    "category": "subagents",
+    "statement": "Subagents são definidos em arquivos Markdown com frontmatter YAML, como em .claude/agents/, e cada um trabalha com sua própria janela de contexto.",
+    "answer": true,
+    "explanation": "Cada subagent tem prompt de sistema, ferramentas e contexto próprios. Isso permite delegar tarefas especializadas sem poluir o contexto da conversa principal.",
+    "sourceUrl": "https://code.claude.com/docs/en/sub-agents"
+  },
+  {
+    "id": "adv-005",
+    "level": "avancado",
+    "category": "subagents",
+    "statement": "Um subagent sempre tem acesso às mesmas ferramentas do agente principal; não é possível restringi-las.",
+    "answer": false,
+    "explanation": "O campo tools no frontmatter do subagent define quais ferramentas ele pode usar. Restringir ferramentas é uma boa prática de segurança e de foco, como um revisor que só lê arquivos.",
+    "sourceUrl": "https://code.claude.com/docs/en/sub-agents"
+  },
+  {
+    "id": "adv-006",
+    "level": "avancado",
+    "category": "mcp",
+    "statement": "O MCP (Model Context Protocol) é um protocolo aberto que conecta o Claude Code a ferramentas e fontes de dados externas, como bancos, issue trackers e APIs.",
+    "answer": true,
+    "explanation": "Com servidores MCP, o Claude Code ganha novas ferramentas, por exemplo consultar um banco, ler tickets ou acessar documentação interna, sem precisar de integrações específicas.",
+    "sourceUrl": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+    "id": "adv-007",
+    "level": "avancado",
+    "category": "mcp",
+    "statement": "Um servidor MCP no escopo de projeto fica no arquivo .mcp.json na raiz do repositório e pode ser compartilhado com o time pelo Git.",
+    "answer": true,
+    "explanation": "O escopo de projeto grava a configuração em .mcp.json, que pode ser versionado. Os escopos local e de usuário guardam a configuração só para você.",
+    "sourceUrl": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+    "id": "adv-008",
+    "level": "avancado",
+    "category": "skills",
+    "statement": "O Claude carrega o conteúdo completo de todas as skills disponíveis em todas as sessões, mesmo quando não são relevantes.",
+    "answer": false,
+    "explanation": "De início, só o nome e a descrição de cada skill entram no contexto. O conteúdo completo do SKILL.md é carregado apenas quando a skill é relevante para a tarefa, o que economiza contexto.",
+    "sourceUrl": "https://code.claude.com/docs/en/skills"
+  },
+  {
+    "id": "adv-009",
+    "level": "avancado",
+    "category": "configuracao",
+    "statement": "O modo não interativo (claude -p \"prompt\") exige uma sessão interativa aberta no terminal para funcionar.",
+    "answer": false,
+    "explanation": "Com a flag -p o Claude Code executa o prompt, imprime o resultado e encerra, sem sessão interativa. Por isso ele serve para scripts, pipelines de CI e automações.",
+    "sourceUrl": "https://code.claude.com/docs/en/headless"
+  },
+  {
+    "id": "adv-010",
+    "level": "avancado",
+    "category": "boas-praticas",
+    "statement": "Para garantir que algo aconteça sempre, como rodar o formatador após cada edição, um hook é mais confiável do que só pedir isso no CLAUDE.md.",
+    "answer": true,
+    "explanation": "Instruções no CLAUDE.md orientam o modelo, mas podem não ser seguidas em todos os casos. Um hook PostToolUse roda o formatador automaticamente, sempre.",
+    "sourceUrl": "https://code.claude.com/docs/en/hooks-guide"
+  }
+]
