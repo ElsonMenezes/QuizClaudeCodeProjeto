@@ -48,7 +48,7 @@ export function ShareButton({ text }: Props) {
           flex-wrap, fica numa linha própria abaixo dos botões. */}
       <p
         role="status"
-        className="order-last min-h-5 basis-full text-sm font-semibold text-slate-700 dark:text-slate-300"
+        className="order-last min-h-5 basis-full text-[0.9375rem] font-semibold text-muted"
       >
         {message}
       </p>

@@ -16,7 +16,7 @@ interface Props {
 const THEMES: readonly Theme[] = ['system', 'light', 'dark'];
 
 const radioRow =
-  'flex min-h-11 cursor-pointer items-start gap-3 rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800';
+  'flex min-h-11 cursor-pointer items-start gap-3 rounded-md px-3 py-2 hover:bg-print-wash';
 
 /** Configurações (RF-07): diálogo modal nativo (foco preso, Esc fecha). Mudanças salvas na hora. */
 export function SettingsDialog({ open, onClose }: Props) {
@@ -46,24 +46,26 @@ export function SettingsDialog({ open, onClose }: Props) {
         e.preventDefault();
         close();
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100%-2rem))] overflow-y-auto rounded-2xl bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-950/60 dark:bg-slate-900 dark:text-slate-100"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100%-2rem))] overflow-y-auto rounded-md border border-print-line bg-sheet p-6 text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.35)] backdrop:bg-[rgb(16_20_27/0.55)]"
     >
       <div className="flex items-center justify-between gap-4">
-        <h2 id={titleId} className="text-xl font-bold">
+        <h2 id={titleId} className="text-[1.5rem] font-extrabold type-wide">
           {texts.settings.title}
         </h2>
         <button
           type="button"
           onClick={close}
           aria-label={texts.settings.close}
-          className="-m-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="-m-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-print-wash"
         >
           <XIcon />
         </button>
       </div>
 
       <fieldset className="mt-6 flex flex-col gap-1">
-        <legend className="mb-2 font-semibold">{texts.settings.timer.legend}</legend>
+        <legend className="mb-2 text-[0.9375rem] font-semibold text-print type-narrow">
+          {texts.settings.timer.legend}
+        </legend>
         {TIMER_MODES.map((mode) => (
           <label key={mode} className={radioRow}>
             <input
@@ -72,23 +74,23 @@ export function SettingsDialog({ open, onClose }: Props) {
               value={mode}
               checked={settings.timerMode === mode}
               onChange={() => setTimerMode(mode)}
-              className="mt-1 size-4 accent-brand-600"
+              className="mt-1 size-4 accent-pen"
             />
             <span className="flex flex-col">
               <span className="font-medium">{texts.settings.timer.modes[mode].label}</span>
-              <span className="text-sm text-slate-600 dark:text-slate-400">
+              <span className="text-[0.9375rem] text-muted">
                 {texts.settings.timer.modes[mode].description}
               </span>
             </span>
           </label>
         ))}
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          {texts.settings.timer.note}
-        </p>
+        <p className="mt-2 text-[0.9375rem] text-muted">{texts.settings.timer.note}</p>
       </fieldset>
 
       <fieldset className="mt-6 flex flex-col gap-1">
-        <legend className="mb-2 font-semibold">{texts.settings.theme.legend}</legend>
+        <legend className="mb-2 text-[0.9375rem] font-semibold text-print type-narrow">
+          {texts.settings.theme.legend}
+        </legend>
         {THEMES.map((theme) => (
           <label key={theme} className={radioRow}>
             <input
@@ -97,26 +99,26 @@ export function SettingsDialog({ open, onClose }: Props) {
               value={theme}
               checked={settings.theme === theme}
               onChange={() => setTheme(theme)}
-              className="mt-1 size-4 accent-brand-600"
+              className="mt-1 size-4 accent-pen"
             />
             <span className="font-medium">{texts.settings.theme.options[theme]}</span>
           </label>
         ))}
       </fieldset>
 
-      <section className="mt-6 flex flex-col gap-2 border-t border-slate-200 pt-6 dark:border-slate-800">
-        <h3 className="font-semibold">{texts.settings.reset.heading}</h3>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          {texts.settings.reset.description}
-        </p>
+      <section className="mt-6 flex flex-col gap-2 border-t border-print-line pt-6">
+        <h3 className="text-[0.9375rem] font-semibold text-print type-narrow">
+          {texts.settings.reset.heading}
+        </h3>
+        <p className="text-[0.9375rem] text-muted">{texts.settings.reset.description}</p>
         <button
           type="button"
           onClick={() => setConfirmReset(true)}
-          className={`${buttonSecondary} self-start border-red-700 text-red-800 dark:border-red-400 dark:text-red-300`}
+          className={`${buttonSecondary} self-start border-miss text-miss hover:border-miss`}
         >
           {texts.settings.reset.button}
         </button>
-        <p role="status" className="text-sm font-medium text-green-800 dark:text-green-300">
+        <p role="status" className="text-[0.9375rem] font-semibold text-ok">
           {resetDone ? texts.settings.reset.done : ''}
         </p>
       </section>

@@ -137,7 +137,9 @@ function QuizGame({ level }: { level: Level }) {
 
   const header = (
     <div className="flex items-center justify-between gap-4">
-      <h1 className="text-2xl font-bold">{texts.quiz.levelLabel(levelName)}</h1>
+      <h1 className="text-[1.5rem] font-extrabold tracking-tight type-wide">
+        {texts.quiz.levelLabel(levelName)}
+      </h1>
       {(state.status === 'answering' || state.status === 'feedback') && (
         <button type="button" onClick={() => setConfirmExit(true)} className={buttonSecondary}>
           {texts.quiz.exit}
@@ -162,7 +164,7 @@ function QuizGame({ level }: { level: Level }) {
     return (
       <div className="flex flex-col gap-6">
         {header}
-        <p role="status" className="text-slate-600 dark:text-slate-400">
+        <p role="status" className="text-muted">
           {texts.quiz.loading}
         </p>
       </div>
@@ -172,15 +174,25 @@ function QuizGame({ level }: { level: Level }) {
   const lastAnswer = state.status === 'feedback' ? state.lastAnswer : null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-7">
       {header}
-      <QuizProgress current={state.index + 1} total={state.questions.length} />
+      <QuizProgress
+        current={state.index + 1}
+        total={state.questions.length}
+        answered={state.answers.length}
+      />
       {durationMs !== null && (
         <TimerBar remainingMs={timer.remainingMs ?? durationMs} durationMs={durationMs} />
       )}
       <QuestionCard ref={questionRef} question={question} />
-      <AnswerButtons disabled={state.status !== 'answering'} onAnswer={answer} />
-      <p className="text-sm text-slate-600 dark:text-slate-400">{texts.quiz.shortcutsHint}</p>
+      <div className="flex flex-col gap-3">
+        <AnswerButtons
+          disabled={state.status !== 'answering'}
+          selected={lastAnswer?.given}
+          onAnswer={answer}
+        />
+        <p className="text-[0.9375rem] text-muted type-narrow">{texts.quiz.shortcutsHint}</p>
+      </div>
 
       {/* Região viva sempre presente: anuncia o status do feedback (CA-03). */}
       <p className="sr-only" aria-live="polite" aria-atomic="true">

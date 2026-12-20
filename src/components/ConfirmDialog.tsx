@@ -45,12 +45,12 @@ export function ConfirmDialog({
         e.preventDefault();
         onCancel();
       }}
-      className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-2xl bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-950/60 dark:bg-slate-900 dark:text-slate-100"
+      className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-md border border-print-line bg-sheet p-6 text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.35)] backdrop:bg-[rgb(16_20_27/0.55)]"
     >
-      <h2 id={titleId} className="text-lg font-bold">
+      <h2 id={titleId} className="text-[1.3125rem] font-extrabold type-wide">
         {title}
       </h2>
-      <p id={messageId} className="mt-2 text-slate-700 dark:text-slate-300">
+      <p id={messageId} className="mt-2 text-muted">
         {message}
       </p>
       <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">

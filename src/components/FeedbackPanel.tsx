@@ -21,12 +21,8 @@ export function FeedbackPanel({ question, answer, isLast, onNext }: Props) {
     panelRef.current?.focus();
   }, []);
 
-  const tone = answer.correct
-    ? 'border-green-700 bg-green-50 dark:border-green-400 dark:bg-green-950/40'
-    : 'border-red-700 bg-red-50 dark:border-red-400 dark:bg-red-950/40';
-  const statusColor = answer.correct
-    ? 'text-green-800 dark:text-green-300'
-    : 'text-red-800 dark:text-red-300';
+  const tone = answer.correct ? 'border-ok' : 'border-miss';
+  const statusColor = answer.correct ? 'text-ok' : 'text-miss';
   const StatusIcon = answer.timedOut ? ClockIcon : answer.correct ? CheckIcon : XIcon;
 
   return (
@@ -34,32 +30,34 @@ export function FeedbackPanel({ question, answer, isLast, onNext }: Props) {
       ref={panelRef}
       tabIndex={-1}
       aria-labelledby="feedback-status"
-      className={`flex flex-col gap-3 rounded-2xl border-2 p-5 ${tone}`}
+      className={`flex flex-col gap-3 rounded-md border-l-4 bg-sheet py-5 pr-5 pl-5 shadow-[0_1px_0_var(--c-print-line)] sm:pl-6 ${tone}`}
     >
       <h2
         id="feedback-status"
-        className={`flex items-center gap-2 text-xl font-bold ${statusColor}`}
+        className={`flex items-center gap-2 text-[1.3125rem] font-extrabold type-wide ${statusColor}`}
       >
-        <StatusIcon />
+        <StatusIcon width="22" height="22" strokeWidth="2.5" />
         {feedbackStatus(answer)}
       </h2>
       <p className="font-semibold">
         {texts.feedback.correctAnswer(question.answer ? texts.quiz.true : texts.quiz.false)}
       </p>
-      <p className="leading-relaxed text-slate-800 dark:text-slate-200">{question.explanation}</p>
-      <a
-        href={question.sourceUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex min-h-11 items-center gap-1 self-start font-medium text-brand-700 underline underline-offset-2 dark:text-brand-300"
-      >
-        {texts.feedback.learnMore}
-        <ExternalIcon />
-        <span className="sr-only">{texts.feedback.opensInNewTab}</span>
-      </a>
-      <button type="button" onClick={onNext} className={`${buttonPrimary} self-end`}>
-        {isLast ? texts.feedback.seeResult : texts.feedback.next}
-      </button>
+      <p className="max-w-[65ch] text-ink/85">{question.explanation}</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <a
+          href={question.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-1 font-semibold text-pen underline decoration-pen/40 underline-offset-4 hover:decoration-pen"
+        >
+          {texts.feedback.learnMore}
+          <ExternalIcon />
+          <span className="sr-only">{texts.feedback.opensInNewTab}</span>
+        </a>
+        <button type="button" onClick={onNext} className={`${buttonPrimary} ml-auto`}>
+          {isLast ? texts.feedback.seeResult : texts.feedback.next}
+        </button>
+      </div>
     </section>
   );
 }

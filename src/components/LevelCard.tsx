@@ -2,54 +2,70 @@ import { Link } from 'react-router';
 
 import { texts } from '../content/texts';
 import type { LevelProgress } from '../features/quiz/progression';
+import { isPassed } from '../features/quiz/scoring';
 import type { Level } from '../features/quiz/types';
+import { Bubble } from './Bubble';
 import { LockIcon } from './icons';
-import { buttonPrimary, card } from './ui';
+import { buttonPrimary } from './ui';
 
 interface Props {
   level: Level;
+  /** Posição na trilha, a partir de 1. */
+  position: number;
   unlocked: boolean;
   progress: LevelProgress;
 }
 
-export function LevelCard({ level, unlocked, progress }: Props) {
+/** Uma linha do "cartão" de níveis: número da trilha em bolha, marcada quando o nível foi aprovado. */
+export function LevelCard({ level, position, unlocked, progress }: Props) {
   const { name, description } = texts.levels[level];
   const headingId = `level-${level}`;
+  const best = progress.bestScorePct;
 
   return (
     <article
       aria-labelledby={headingId}
-      className={`${card} flex flex-col gap-3 ${unlocked ? '' : 'bg-slate-100 dark:bg-slate-900/50'}`}
+      className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 px-4 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:px-6"
     >
-      <div className="flex items-center justify-between gap-2">
-        <h3 id={headingId} className="text-lg font-bold">
-          {name}
-        </h3>
+      <Bubble size="md" filled={best !== null && isPassed(best)} strong={unlocked}>
+        {position}
+      </Bubble>
+      <div className="flex flex-col gap-1">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3
+            id={headingId}
+            className={`text-[1.3125rem] leading-tight font-bold type-wide ${unlocked ? '' : 'text-muted'}`}
+          >
+            {name}
+          </h3>
+          {unlocked ? (
+            <span className="text-[0.9375rem] font-semibold text-print type-narrow tabular-nums">
+              {best === null ? texts.home.noScoreYet : texts.home.bestScore(best)}
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 text-[0.9375rem] font-semibold text-muted type-narrow">
+              <LockIcon width="15" height="15" />
+              {texts.home.locked}
+            </span>
+          )}
+        </div>
+        <p className="max-w-[52ch] text-muted">{description}</p>
+      </div>
+      <div className="col-start-2 sm:col-start-3">
         {unlocked ? (
-          <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
-            {progress.bestScorePct === null
-              ? texts.home.noScoreYet
-              : texts.home.bestScore(progress.bestScorePct)}
-          </span>
+          <Link
+            to={`/quiz/${level}`}
+            aria-label={texts.home.playLevel(name)}
+            className={buttonPrimary}
+          >
+            {texts.home.play}
+          </Link>
         ) : (
-          <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-600 dark:text-slate-400">
-            <LockIcon width="16" height="16" />
-            {texts.home.locked}
-          </span>
+          <p className="max-w-[18ch] text-[0.9375rem] leading-snug text-muted type-narrow sm:text-right">
+            {texts.home.lockedHint}
+          </p>
         )}
       </div>
-      <p className="text-slate-700 dark:text-slate-300">{description}</p>
-      {unlocked ? (
-        <Link
-          to={`/quiz/${level}`}
-          aria-label={texts.home.playLevel(name)}
-          className={`${buttonPrimary} self-start`}
-        >
-          {texts.home.play}
-        </Link>
-      ) : (
-        <p className="text-sm text-slate-600 dark:text-slate-400">{texts.home.lockedHint}</p>
-      )}
     </article>
   );
 }

@@ -23,18 +23,11 @@ function Icon({ children, ...props }: IconProps) {
   );
 }
 
+// Marca própria: duas bolhas de cartão-resposta, a primeira marcada a caneta.
 export const LogoIcon = (props: IconProps) => (
-  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false" {...props}>
-    <rect width="32" height="32" rx="7" fill="#4f46e5" />
-    <path
-      d="M7 11l5 5-5 5"
-      fill="none"
-      stroke="#fff"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path d="M15 21h10" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+  <svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" focusable="false" {...props}>
+    <ellipse cx="10" cy="12" rx="8.5" ry="6.5" fill="var(--c-pen)" />
+    <ellipse cx="30" cy="12" rx="8" ry="6" fill="none" stroke="var(--c-print)" strokeWidth="1.75" />
   </svg>
 );
 

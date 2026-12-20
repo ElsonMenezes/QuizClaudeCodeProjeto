@@ -1,28 +1,39 @@
 import { texts } from '../content/texts';
+import { Bubble } from './Bubble';
 
 interface Props {
   /** Número da pergunta atual, a partir de 1. */
   current: number;
   total: number;
+  /** Quantas perguntas já foram respondidas. */
+  answered: number;
 }
 
-export function QuizProgress({ current, total }: Props) {
+/** A coluna de números do cartão-resposta: respondidas marcadas a caneta, a atual em destaque. */
+export function QuizProgress({ current, total, answered }: Props) {
   const label = texts.quiz.progress(current, total);
   return (
     <div className="flex flex-col gap-2">
-      <p className="font-mono text-sm text-slate-600 dark:text-slate-400">{label}</p>
+      <p className="text-[0.9375rem] font-semibold text-print type-narrow tabular-nums">{label}</p>
       <div
         role="progressbar"
         aria-label={label}
         aria-valuemin={1}
         aria-valuemax={total}
         aria-valuenow={current}
-        className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
+        className="flex flex-wrap gap-1.5"
       >
-        <div
-          className="h-full rounded-full bg-brand-600 transition-[width] dark:bg-brand-400"
-          style={{ width: `${(current / total) * 100}%` }}
-        />
+        {Array.from({ length: total }, (_, i) => (
+          <Bubble
+            key={i}
+            size="sm"
+            filled={i < answered}
+            strong={i + 1 === current}
+            className={i + 1 === current && i >= answered ? 'ring-2 ring-print/30' : ''}
+          >
+            {i + 1}
+          </Bubble>
+        ))}
       </div>
     </div>
   );
