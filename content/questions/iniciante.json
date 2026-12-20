@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ini-001",
+    "level": "iniciante",
+    "category": "fundamentos",
+    "statement": "O Claude Code é uma ferramenta de programação agêntica da Anthropic que pode ler o código, editar arquivos e executar comandos no seu projeto.",
+    "answer": true,
+    "explanation": "O Claude Code vai além de sugerir trechos de código: ele navega pela base de código, edita arquivos e roda comandos (como testes e git), sempre dentro das permissões que você concede.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "ini-002",
+    "level": "iniciante",
+    "category": "fundamentos",
+    "statement": "O Claude Code só funciona dentro do navegador; não há como usá-lo no terminal.",
+    "answer": false,
+    "explanation": "O Claude Code nasceu como ferramenta de terminal (CLI) e hoje também está disponível em extensões de IDE, no app desktop e na web. O terminal continua sendo um dos principais jeitos de usá-lo.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "ini-003",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "O Claude Code só serve para gerar código novo; ele não ajuda a entender uma base de código existente.",
+    "answer": false,
+    "explanation": "Entender código existente é um dos usos mais comuns: você pode pedir uma visão geral da arquitetura, perguntar onde algo é implementado ou como um fluxo funciona, e ele explora os arquivos para responder.",
+    "sourceUrl": "https://code.claude.com/docs/en/common-workflows"
+  },
+  {
+    "id": "ini-004",
+    "level": "iniciante",
+    "category": "fundamentos",
+    "statement": "Por padrão, o Claude Code pede permissão antes de ações que alteram o ambiente, como editar arquivos ou executar comandos.",
+    "answer": true,
+    "explanation": "O Claude Code usa um sistema de permissões: ações sensíveis exigem aprovação, a menos que você as libere explicitamente por regras de permissão ou pela escolha de um modo de permissão.",
+    "sourceUrl": "https://code.claude.com/docs/en/iam"
+  },
+  {
+    "id": "ini-005",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "O Claude Code só pode ser usado em projetos escritos em Python.",
+    "answer": false,
+    "explanation": "O Claude Code não é limitado a uma linguagem: ele trabalha com as linguagens e ferramentas presentes no seu projeto, como JavaScript/TypeScript, Python, Java, Go, SQL e muitas outras.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "ini-006",
+    "level": "iniciante",
+    "category": "fundamentos",
+    "statement": "O CLAUDE.md é um arquivo de instruções que o Claude Code carrega automaticamente no início da sessão para entender o projeto.",
+    "answer": true,
+    "explanation": "O CLAUDE.md funciona como memória do projeto: nele ficam comandos de build e teste, convenções de código e outras orientações que o Claude lê automaticamente ao iniciar.",
+    "sourceUrl": "https://code.claude.com/docs/en/memory"
+  },
+  {
+    "id": "ini-007",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "Times podem usar o Claude Code para tarefas como corrigir testes que falham, revisar código e escrever mensagens de commit.",
+    "answer": true,
+    "explanation": "Além de escrever funcionalidades, o Claude Code ajuda em tarefas recorrentes do dia a dia de engenharia, o que libera tempo do time para trabalho de maior valor.",
+    "sourceUrl": "https://code.claude.com/docs/en/common-workflows"
+  },
+  {
+    "id": "ini-008",
+    "level": "iniciante",
+    "category": "boas-praticas",
+    "statement": "Como o Claude Code age de forma autônoma, não é necessário revisar as mudanças que ele faz antes de colocá-las em produção.",
+    "answer": false,
+    "explanation": "Autonomia não substitui revisão: o código gerado pode conter erros. A boa prática é revisar diffs, rodar testes e manter o processo normal de code review antes de publicar.",
+    "sourceUrl": "https://www.anthropic.com/engineering/claude-code-best-practices"
+  },
+  {
+    "id": "ini-009",
+    "level": "iniciante",
+    "category": "negocio",
+    "statement": "Para usar o Claude Code é preciso uma assinatura paga do Claude (como Pro ou Max) ou uma conta com créditos de API.",
+    "answer": true,
+    "explanation": "O Claude Code está incluído em planos pagos do Claude (individuais e corporativos) e também pode ser usado com faturamento por uso via API. Consulte os planos atuais antes de decidir.",
+    "sourceUrl": "https://code.claude.com/docs/en/overview"
+  },
+  {
+    "id": "ini-010",
+    "level": "iniciante",
+    "category": "fundamentos",
+    "statement": "Apertar Esc durante uma tarefa interrompe o Claude e apaga toda a conversa da sessão.",
+    "answer": false,
+    "explanation": "Esc apenas interrompe o que o Claude está fazendo; o histórico continua lá e você pode redirecioná-lo com uma nova instrução. Para limpar o contexto existe o comando /clear.",
+    "sourceUrl": "https://code.claude.com/docs/en/interactive-mode"
+  }
+]

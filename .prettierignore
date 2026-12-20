@@ -7,3 +7,5 @@ test-results
 supabase/.temp
 prd.md
 CLAUDE.md
+supabase/config.jsonc
+supabase/migrations

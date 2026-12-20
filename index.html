@@ -9,6 +9,54 @@
       content="Quiz gratuito de verdadeiro ou falso sobre o Claude Code, em três níveis: do básico aos hooks, subagents, MCP e skills."
     />
     <title>Quiz Claude Code — Verdadeiro ou Falso</title>
+    <meta name="theme-color" content="#4f46e5" />
+    <!-- %SITE_URL% é trocado no build pelo VITE_SITE_URL (scripts/lib/seo.ts). -->
+    <link rel="canonical" href="%SITE_URL%/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Quiz Claude Code" />
+    <meta property="og:title" content="Quiz Claude Code — Verdadeiro ou Falso" />
+    <meta
+      property="og:description"
+      content="Teste seus conhecimentos sobre o Claude Code em três níveis, com explicação e link para a documentação em cada resposta."
+    />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Quiz Claude Code: verdadeiro ou falso, em três níveis."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quiz Claude Code — Verdadeiro ou Falso" />
+    <meta
+      name="twitter:description"
+      content="Teste seus conhecimentos sobre o Claude Code em três níveis, com explicação e link para a documentação em cada resposta."
+    />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Quiz Claude Code: verdadeiro ou falso, em três níveis."
+    />
+    <script>
+      // Aplica o tema antes da primeira pintura (evita piscar o tema claro). Ver useApplyTheme.ts.
+      (function () {
+        var theme = 'system';
+        try {
+          var s = JSON.parse(localStorage.getItem('ccquiz:v1') || 'null');
+          var t = s && s.settings && s.settings.theme;
+          if (t === 'light' || t === 'dark') theme = t;
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme === 'system' &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
