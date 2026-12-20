@@ -20,6 +20,13 @@ export function normalizeSiteUrl(raw: string | undefined): string | null {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') {
     throw new Error(`VITE_SITE_URL deve começar com http:// ou https://: "${value}"`);
   }
+  // O parser de URL aceita vírgula e outros símbolos no host (ex.: "https://site.app,"
+  // colado de uma lista), o que geraria canonical e sitemap quebrados sem nenhum erro.
+  if (!/^[a-z0-9.-]+$/.test(url.hostname) || url.search || url.hash) {
+    throw new Error(
+      `VITE_SITE_URL inválida: "${value}" (use só o endereço, ex.: https://meusite.app)`,
+    );
+  }
   return `${url.origin}${url.pathname}`.replace(/\/+$/, '');
 }
 

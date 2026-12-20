@@ -15,6 +15,15 @@ describe('normalizeSiteUrl', () => {
     expect(() => normalizeSiteUrl('quiz.exemplo.dev')).toThrow(/inválida/);
     expect(() => normalizeSiteUrl('ftp://exemplo.dev')).toThrow(/http/);
   });
+
+  it('recusa host com símbolos soltos, query ou hash', () => {
+    expect(() => normalizeSiteUrl('https://quiz.vercel.app,')).toThrow(/inválida/);
+    expect(() => normalizeSiteUrl('https://quiz.vercel.app;')).toThrow(/inválida/);
+    expect(() => normalizeSiteUrl('https://quiz.vercel.app/?a=1')).toThrow(/inválida/);
+    expect(() => normalizeSiteUrl('https://quiz.vercel.app/#x')).toThrow(/inválida/);
+    expect(normalizeSiteUrl('http://localhost:5173')).toBe('http://localhost:5173');
+    expect(normalizeSiteUrl('https://café.dev')).toBe('https://xn--caf-dma.dev');
+  });
 });
 
 describe('arquivos de SEO', () => {
