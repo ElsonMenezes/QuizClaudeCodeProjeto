@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import { LevelCard } from '../components/LevelCard';
+import { Bubble } from '../components/Bubble';
 import { XIcon } from '../components/icons';
+import { formLabel, sheet } from '../components/ui';
 import { texts } from '../content/texts';
 import { isUnlocked } from '../features/quiz/progression';
 import { LEVELS } from '../features/quiz/types';
@@ -25,13 +27,25 @@ export function HomePage() {
   };
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-3">
-        <h1 className="text-3xl font-bold tracking-tight text-brand-700 sm:text-4xl dark:text-brand-300">
-          {texts.home.title}
-        </h1>
-        <p className="font-mono text-sm text-slate-600 dark:text-slate-400">{texts.app.tagline}</p>
-        <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+    <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-5">
+        <div className="flex gap-3">
+          <Bubble size="xl" filled>
+            V
+          </Bubble>
+          <Bubble size="xl" strong>
+            F
+          </Bubble>
+        </div>
+        <div className="flex flex-col gap-2">
+          <h1 className="text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.02em] type-wide sm:text-[3.75rem]">
+            {texts.home.title}
+          </h1>
+          <p className="text-[1.3125rem] font-semibold text-print type-narrow">
+            {texts.app.tagline}
+          </p>
+        </div>
+        <p className="max-w-[60ch] text-[1.125rem] leading-relaxed text-muted">
           {texts.home.intro}
         </p>
       </div>
@@ -39,14 +53,14 @@ export function HomePage() {
       {showNotice && (
         <div
           role="status"
-          className="flex items-start justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-900 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-100"
+          className="flex items-start justify-between gap-3 rounded-md border-l-4 border-print bg-print-wash py-3 pr-2 pl-4"
         >
           <p>{texts.home.lockedNotice}</p>
           <button
             type="button"
             onClick={dismiss}
             aria-label={texts.home.dismissNotice}
-            className="-m-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full hover:bg-sheet"
           >
             <XIcon />
           </button>
@@ -54,14 +68,15 @@ export function HomePage() {
       )}
 
       <section aria-labelledby="levels-heading" className="flex flex-col gap-4">
-        <h2 id="levels-heading" className="text-xl font-bold">
+        <h2 id="levels-heading" className={formLabel}>
           {texts.home.levelsHeading}
         </h2>
-        <div className="grid gap-4">
-          {LEVELS.map((level) => (
+        <div className={`${sheet} divide-y divide-print-line/70`}>
+          {LEVELS.map((level, i) => (
             <LevelCard
               key={level}
               level={level}
+              position={i + 1}
               unlocked={isUnlocked(progress, level)}
               progress={progress[level]}
             />

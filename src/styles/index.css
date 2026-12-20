@@ -3,29 +3,100 @@
 /* Tema escuro controlado pela classe `dark` no <html> (PRD §12). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+/*
+ * Identidade "cartão-resposta": o papel e a impressão em magenta de um gabarito de prova,
+ * as marcas do jogador em azul de caneta esferográfica e a correção em verde e vermelho.
+ * As cores trocam no tema escuro pelas variáveis abaixo, então os componentes não precisam
+ * de variantes `dark:` para a paleta.
+ */
+:root {
+  --c-paper: #f2f4f7;
+  --c-sheet: #ffffff;
+  --c-ink: #1b2130;
+  --c-muted: #535b6c;
+  --c-print: #a8205a;
+  --c-print-line: #dfa0bc;
+  --c-print-wash: #fbeaf1;
+  --c-pen: #2340b5;
+  --c-pen-strong: #1a2f8a;
+  --c-on-pen: #ffffff;
+  --c-ok: #136b3a;
+  --c-ok-wash: #e4f3ea;
+  --c-miss: #b3261e;
+  --c-miss-wash: #fbe7e5;
+}
 
-  /* Marca própria: primária índigo, neutros em cinza-azulado (slate). */
-  --color-brand-50: var(--color-indigo-50);
-  --color-brand-100: var(--color-indigo-100);
-  --color-brand-300: var(--color-indigo-300);
-  --color-brand-400: var(--color-indigo-400);
-  --color-brand-500: var(--color-indigo-500);
-  --color-brand-600: var(--color-indigo-600);
-  --color-brand-700: var(--color-indigo-700);
-  --color-brand-900: var(--color-indigo-900);
+.dark {
+  --c-paper: #10141b;
+  --c-sheet: #181d26;
+  --c-ink: #e7eaf0;
+  --c-muted: #a3aab8;
+  --c-print: #f08db8;
+  --c-print-line: #7a3d5b;
+  --c-print-wash: #2a1a24;
+  --c-pen: #9aaeff;
+  --c-pen-strong: #bac7ff;
+  --c-on-pen: #0e1530;
+  --c-ok: #74d39c;
+  --c-ok-wash: #11291c;
+  --c-miss: #ff968c;
+  --c-miss-wash: #34171a;
+}
+
+@theme inline {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: var(--c-paper);
+  --color-sheet: var(--c-sheet);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-print: var(--c-print);
+  --color-print-line: var(--c-print-line);
+  --color-print-wash: var(--c-print-wash);
+  --color-pen: var(--c-pen);
+  --color-pen-strong: var(--c-pen-strong);
+  --color-on-pen: var(--c-on-pen);
+  --color-ok: var(--c-ok);
+  --color-ok-wash: var(--c-ok-wash);
+  --color-miss: var(--c-miss);
+  --color-miss-wash: var(--c-miss-wash);
+}
+
+/* Largura da Archivo (eixo wdth): larga para títulos e notas, estreita para rótulos de formulário. */
+@utility type-wide {
+  font-stretch: 125%;
+}
+@utility type-narrow {
+  font-stretch: 75%;
 }
 
 @layer base {
   html {
-    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-paper text-ink antialiased;
+    font-size: 100%;
+  }
+
+  body {
+    @apply text-[1.0625rem] leading-[1.6];
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-600 dark:outline-brand-400;
+    @apply outline-2 outline-offset-2 outline-pen;
   }
+}
+
+/* A bolha que o jogador marca ganha tinta de dentro para fora (só em resposta a uma ação). */
+@keyframes ink-fill {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+
+@utility animate-ink {
+  animation: ink-fill 220ms ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -19,21 +19,16 @@ export function TimerBar({ remainingMs, durationMs }: Props) {
 
   return (
     <div className="flex items-center gap-3">
-      <ClockIcon className={low ? 'text-red-700 dark:text-red-400' : 'text-slate-500'} />
-      <div
-        className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
-        aria-hidden="true"
-      >
+      <ClockIcon className={low ? 'text-miss' : 'text-muted'} />
+      <div className="h-1 flex-1 overflow-hidden rounded-full bg-print-line/50" aria-hidden="true">
         <div
-          className={`h-full rounded-full transition-[width] duration-200 ease-linear ${
-            low ? 'bg-red-600 dark:bg-red-400' : 'bg-brand-600 dark:bg-brand-400'
-          }`}
+          className={`h-full transition-[width] duration-200 ease-linear ${low ? 'bg-miss' : 'bg-print'}`}
           style={{ width: `${fraction * 100}%` }}
         />
       </div>
       <span
-        className={`w-10 text-right font-mono text-sm tabular-nums ${
-          low ? 'font-bold text-red-700 dark:text-red-400' : 'text-slate-700 dark:text-slate-300'
+        className={`w-10 text-right text-[0.9375rem] font-semibold type-narrow tabular-nums ${
+          low ? 'font-bold text-miss' : 'text-muted'
         }`}
       >
         <span className="sr-only">{texts.quiz.timerLabel}: </span>

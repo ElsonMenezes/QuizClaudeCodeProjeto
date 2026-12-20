@@ -2,7 +2,8 @@ import { Link, Navigate } from 'react-router';
 
 import { CategoryBreakdown } from '../components/CategoryBreakdown';
 import { ShareButton } from '../components/ShareButton';
-import { buttonPrimary, buttonSecondary } from '../components/ui';
+import { Bubble } from '../components/Bubble';
+import { buttonPrimary, buttonSecondary, formLabel } from '../components/ui';
 import { texts } from '../content/texts';
 import { isUnlocked, nextLevel } from '../features/quiz/progression';
 import { categoryBreakdown, resultBand } from '../features/quiz/scoring';
@@ -24,34 +25,49 @@ export function ResultPage() {
   const passed = result.passed;
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-2">
-        <p className="font-mono text-sm text-slate-600 dark:text-slate-400">
-          {texts.result.levelLabel(texts.levels[result.level].name)}
-        </p>
-        <h1
-          className={`text-3xl font-bold tracking-tight ${
-            passed ? 'text-green-800 dark:text-green-300' : 'text-slate-900 dark:text-slate-100'
-          }`}
-        >
-          {texts.result.bands[band]}
-        </h1>
-      </div>
+    <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-1">
+          <p className={formLabel}>{texts.result.levelLabel(texts.levels[result.level].name)}</p>
+          <h1
+            className={`text-[2rem] leading-tight font-extrabold tracking-tight type-wide ${
+              passed ? 'text-ok' : 'text-ink'
+            }`}
+          >
+            {texts.result.bands[band]}
+          </h1>
+        </div>
 
-      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <p className="text-5xl font-bold tabular-nums">
-          <span className="sr-only">{texts.result.scoreLabel}: </span>
-          {texts.result.score(result.scorePct)}
-        </p>
-        <p className="text-lg text-slate-700 dark:text-slate-300">
-          {texts.result.correctOfTotal(result.correct, result.total)}
-        </p>
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
+          <p className="text-[5.5rem] leading-[0.9] font-extrabold tracking-[-0.03em] type-wide tabular-nums sm:text-[7.5rem]">
+            <span className="sr-only">{texts.result.scoreLabel}: </span>
+            {texts.result.score(result.scorePct)}
+          </p>
+          <div className="flex flex-col gap-2 pb-1">
+            <p className="text-[1.125rem] font-semibold">
+              {texts.result.correctOfTotal(result.correct, result.total)}
+            </p>
+            {/* O cartão da partida: cada bolha é uma pergunta, marcada quando acertou. */}
+            <div className="flex flex-wrap gap-1" aria-hidden="true">
+              {result.answers.map((a, i) => (
+                <Bubble
+                  key={a.questionId}
+                  size="sm"
+                  filled={a.correct}
+                  className={a.correct ? '' : 'border-miss! text-miss!'}
+                >
+                  {i + 1}
+                </Bubble>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       {(newlyUnlocked || completedTrack) && (
         <p
           role="status"
-          className="rounded-xl border border-green-700 bg-green-50 p-4 font-semibold text-green-900 dark:border-green-400 dark:bg-green-950/40 dark:text-green-100"
+          className="rounded-md border-l-4 border-ok bg-ok-wash py-3 pr-4 pl-4 font-semibold"
         >
           {completedTrack
             ? texts.result.trackCompleted

@@ -1,5 +1,4 @@
-import '@fontsource-variable/inter';
-import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/archivo/wdth.css';
 import './styles/index.css';
 
 import { StrictMode } from 'react';

@@ -13,12 +13,12 @@ export default function App() {
     <div className="flex min-h-dvh flex-col">
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-pen focus:px-4 focus:py-2 focus:text-on-pen"
       >
         {texts.app.skipToContent}
       </a>
       <Header />
-      <main id="conteudo" className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:py-12">
+      <main id="conteudo" className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 sm:py-14">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/quiz/:nivel" element={<QuizPage />} />
